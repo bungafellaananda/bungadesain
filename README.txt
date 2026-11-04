@@ -1,19 +1,16 @@
-BStar Sleepwear — Versi Upgrade (Lebih Lengkap)
+BStar Sleepwear — Versi V3
 
-Fitur yang sudah ada:
-- 8 koleksi produk dengan foto Unsplash
-- Penjelasan singkat tiap produk
-- Bagian Ulasan Pembeli
-- Tombol "Beli 1 pcs" dan "Beli 2 pcs"
-- Instagram → @ellfbn._
-- WhatsApp langsung ke +6282269190930
-- Cart + checkout via WhatsApp
-- Desain lebih modern & estetik
+Yang baru:
+- Foto owner di bagian About
+- Hiasan (✦ ♡ ✧ ☁) yang mengambang di Home
+- Gambar produk dengan animasi goyang halus
+- Bagian Upcoming Events
+- Instagram & WhatsApp tetap ada
 
-Cara upload:
+Cara pakai:
 1. Extract ZIP
-2. Upload index.html, style.css, dan script.js ke repo GitHub
-3. Ganti file lama, commit, lalu push
-4. GitHub Pages akan update otomatis
+2. Upload semua file (termasuk folder assets) ke repo GitHub
+3. Commit & push
+4. Selesai
 
-Catatan: Foto masih dari Unsplash. Ganti dengan foto produk asli sebelum jualan sungguhan.
+Ganti foto produk Unsplash dengan foto asli nanti.
