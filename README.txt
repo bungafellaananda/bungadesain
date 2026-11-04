@@ -1,16 +1,17 @@
-BStar Sleepwear — Versi V3
+BStar Sleepwear — Versi Cinematic
 
-Yang baru:
-- Foto owner di bagian About
-- Hiasan (✦ ♡ ✧ ☁) yang mengambang di Home
-- Gambar produk dengan animasi goyang halus
-- Bagian Upcoming Events
-- Instagram & WhatsApp tetap ada
+Fitur baru:
+- Lookbook slider cinematic yang bisa di-swipe
+- Video pendek dari Pexels (bisa diganti nanti)
+- Wishlist dengan tombol hati (tersimpan di browser)
+- Counter "berapa orang yang sudah melihat" (naik otomatis)
+- Tampilan "Sudah terjual 300+"
+- Footer lebih lengkap (Bantuan, Kontak, Info)
 
 Cara pakai:
 1. Extract ZIP
-2. Upload semua file (termasuk folder assets) ke repo GitHub
+2. Upload semua file ke repo GitHub
 3. Commit & push
 4. Selesai
 
-Ganti foto produk Unsplash dengan foto asli nanti.
+Video & foto masih placeholder. Ganti dengan milik sendiri nanti.

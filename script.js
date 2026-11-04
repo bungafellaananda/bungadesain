@@ -1,5 +1,6 @@
 const WA_NUMBER = "6282269190930";
 let cart = [];
+let wishlist = JSON.parse(localStorage.getItem("bstar-wishlist") || "[]");
 
 const $ = s => document.querySelector(s);
 const $$ = s => document.querySelectorAll(s);
@@ -64,4 +65,38 @@ $("#checkoutBtn").onclick = () => {
   window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
 };
 
+// Wishlist
+function updateHearts() {
+  $$(".heart").forEach(btn => {
+    const id = btn.dataset.id;
+    if (wishlist.includes(id)) {
+      btn.classList.add("active");
+      btn.textContent = "♥";
+    } else {
+      btn.classList.remove("active");
+      btn.textContent = "♡";
+    }
+  });
+}
+
+$$(".heart").forEach(btn => {
+  btn.onclick = () => {
+    const id = btn.dataset.id;
+    if (wishlist.includes(id)) {
+      wishlist = wishlist.filter(x => x !== id);
+    } else {
+      wishlist.push(id);
+    }
+    localStorage.setItem("bstar-wishlist", JSON.stringify(wishlist));
+    updateHearts();
+  };
+});
+
+// Fake view counter (naik sedikit tiap load)
+let views = Number(localStorage.getItem("bstar-views") || 1248);
+views += Math.floor(Math.random() * 3) + 1;
+localStorage.setItem("bstar-views", views);
+$("#viewCount").textContent = views.toLocaleString("id-ID");
+
+updateHearts();
 updateCart();

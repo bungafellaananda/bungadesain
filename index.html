@@ -11,12 +11,13 @@
     <div class="container">
       <a href="#" class="logo">BStar</a>
       <nav>
+        <a href="#lookbook">Lookbook</a>
         <a href="#collection">Collection</a>
-        <a href="#events">Events</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </nav>
       <div class="header-right">
+        <span class="stats">👁 <span id="viewCount">1.248</span> dilihat</span>
         <a href="https://instagram.com/ellfbn._" target="_blank" class="ig-link">Instagram</a>
         <button id="cartBtn" class="cart-btn">Tas <span id="cartCount">0</span></button>
       </div>
@@ -24,28 +25,57 @@
   </header>
 
   <section class="hero">
-    <div class="decoration deco1">✦</div>
-    <div class="decoration deco2">♡</div>
-    <div class="decoration deco3">✧</div>
-    <div class="decoration deco4">☁</div>
     <div class="container">
       <p class="eyebrow">SLOW DOWN • SOFTEN UP</p>
       <h1>Malam nyaman,<br><em>dimulai dari sini.</em></h1>
       <p>Sleepwear lembut, adem, dan stylish untuk waktu istirahatmu.</p>
       <a href="#collection" class="btn-primary">Lihat Koleksi</a>
+      <p class="sold">Sudah terjual <strong>300+</strong> set</p>
+    </div>
+  </section>
+
+  <!-- Cinematic Lookbook Slider -->
+  <section id="lookbook" class="section lookbook">
+    <div class="container">
+      <h2>The BStar Lookbook</h2>
+      <p class="section-desc">Swipe untuk melihat suasana cozy kami</p>
+    </div>
+    <div class="lookbook-slider">
+      <div class="slide">
+        <video autoplay muted loop playsinline>
+          <source src="https://videos.pexels.com/video-files/7578543/7578543-hd_1920_1080_25fps.mp4" type="video/mp4">
+        </video>
+        <div class="slide-caption">Soft Moments</div>
+      </div>
+      <div class="slide">
+        <img src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=1200&q=80" alt="Look 1">
+        <div class="slide-caption">Night In</div>
+      </div>
+      <div class="slide">
+        <img src="https://images.unsplash.com/photo-1571513722275-4b41940f54b8?w=1200&q=80" alt="Look 2">
+        <div class="slide-caption">Cloud Soft</div>
+      </div>
+      <div class="slide">
+        <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=1200&q=80" alt="Look 3">
+        <div class="slide-caption">Slow Morning</div>
+      </div>
+      <div class="slide">
+        <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?w=1200&q=80" alt="Look 4">
+        <div class="slide-caption">Easy Days</div>
+      </div>
     </div>
   </section>
 
   <section id="collection" class="section">
     <div class="container">
       <h2>Koleksi BStar</h2>
-      <p class="section-desc">Pilih mood nyamanmu. Semua bahan dipilih dengan teliti agar lembut di kulit.</p>
+      <p class="section-desc">Pilih mood nyamanmu.</p>
       <div class="product-grid">
         <div class="product-card">
-          <div class="img-wrap"><img class="shake" src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=500&q=80" alt="Midnight Satin Set"></div>
-          <div class="badge">Bestseller</div>
+          <button class="heart" data-id="1">♡</button>
+          <img src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=500&q=80" alt="Midnight Satin Set">
           <h3>Midnight Satin Set</h3>
-          <p class="desc">Satin lembut, potongan relaxed. Cocok untuk tidur nyenyak atau staycation.</p>
+          <p class="desc">Satin lembut, potongan relaxed.</p>
           <div class="price">Rp249.000</div>
           <div class="buy-options">
             <button class="buy-btn" data-name="Midnight Satin Set" data-price="249000" data-qty="1">Beli 1 pcs</button>
@@ -53,10 +83,10 @@
           </div>
         </div>
         <div class="product-card">
-          <div class="img-wrap"><img class="shake" src="https://images.unsplash.com/photo-1571513722275-4b41940f54b8?w=500&q=80" alt="Cloud Cotton Pajamas"></div>
-          <div class="badge new">New</div>
+          <button class="heart" data-id="2">♡</button>
+          <img src="https://images.unsplash.com/photo-1571513722275-4b41940f54b8?w=500&q=80" alt="Cloud Cotton">
           <h3>Cloud Cotton Pajamas</h3>
-          <p class="desc">Katun breathable yang adem. Nyaman dipakai seharian di rumah.</p>
+          <p class="desc">Katun breathable yang adem.</p>
           <div class="price">Rp219.000</div>
           <div class="buy-options">
             <button class="buy-btn" data-name="Cloud Cotton Pajamas" data-price="219000" data-qty="1">Beli 1 pcs</button>
@@ -64,9 +94,10 @@
           </div>
         </div>
         <div class="product-card">
-          <div class="img-wrap"><img class="shake" src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=500&q=80" alt="Weekend Lounge Set"></div>
+          <button class="heart" data-id="3">♡</button>
+          <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=500&q=80" alt="Weekend Lounge">
           <h3>Weekend Lounge Set</h3>
-          <p class="desc">Set santai yang mudah dipadukan. Cocok untuk movie night.</p>
+          <p class="desc">Set santai yang mudah dipadukan.</p>
           <div class="price">Rp229.000</div>
           <div class="buy-options">
             <button class="buy-btn" data-name="Weekend Lounge Set" data-price="229000" data-qty="1">Beli 1 pcs</button>
@@ -74,10 +105,10 @@
           </div>
         </div>
         <div class="product-card">
-          <div class="img-wrap"><img class="shake" src="https://images.unsplash.com/photo-1617137968427-85924c800a22?w=500&q=80" alt="Rose Cloud Sleep Set"></div>
-          <div class="badge">Soft Pick</div>
+          <button class="heart" data-id="4">♡</button>
+          <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?w=500&q=80" alt="Rose Cloud">
           <h3>Rose Cloud Sleep Set</h3>
-          <p class="desc">Sentuhan lembut dengan nuansa feminin. Bikin tidur lebih tenang.</p>
+          <p class="desc">Sentuhan lembut nuansa feminin.</p>
           <div class="price">Rp259.000</div>
           <div class="buy-options">
             <button class="buy-btn" data-name="Rose Cloud Sleep Set" data-price="259000" data-qty="1">Beli 1 pcs</button>
@@ -85,9 +116,10 @@
           </div>
         </div>
         <div class="product-card">
-          <div class="img-wrap"><img class="shake" src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=500&q=80" alt="Slow Morning Shirt"></div>
+          <button class="heart" data-id="5">♡</button>
+          <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=500&q=80" alt="Slow Morning">
           <h3>Slow Morning Shirt</h3>
-          <p class="desc">Kemeja katun ringan untuk pagi yang santai.</p>
+          <p class="desc">Kemeja katun ringan untuk pagi.</p>
           <div class="price">Rp179.000</div>
           <div class="buy-options">
             <button class="buy-btn" data-name="Slow Morning Shirt" data-price="179000" data-qty="1">Beli 1 pcs</button>
@@ -95,10 +127,10 @@
           </div>
         </div>
         <div class="product-card">
-          <div class="img-wrap"><img class="shake" src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=500&q=80" alt="Soft Sunday Set"></div>
-          <div class="badge limited">Limited</div>
+          <button class="heart" data-id="6">♡</button>
+          <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=500&q=80" alt="Soft Sunday">
           <h3>Soft Sunday Set</h3>
-          <p class="desc">Matching set yang cozy. Perfect untuk hari Minggu.</p>
+          <p class="desc">Matching set yang cozy.</p>
           <div class="price">Rp239.000</div>
           <div class="buy-options">
             <button class="buy-btn" data-name="Soft Sunday Set" data-price="239000" data-qty="1">Beli 1 pcs</button>
@@ -109,53 +141,42 @@
     </div>
   </section>
 
-  <section id="events" class="section events">
-    <div class="container">
-      <h2>Upcoming Events</h2>
-      <p class="section-desc">Ikuti kegiatan seru dari BStar!</p>
-      <div class="event-grid">
-        <div class="event-card">
-          <h3>Live Shopping</h3>
-          <p>20 November 2026 • Instagram Live</p>
-          <p>Diskon khusus & giveaway sleepwear.</p>
-        </div>
-        <div class="event-card">
-          <h3>Pop-up Store</h3>
-          <p>5 Desember 2026 • Jakarta</p>
-          <p>Coba langsung koleksi terbaru di tempat.</p>
-        </div>
-        <div class="event-card">
-          <h3>Giveaway Ulang Tahun</h3>
-          <p>Januari 2027</p>
-          <p>Menangkan set sleepwear favoritmu.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section id="about" class="section about">
-    <div class="container about-grid">
-      <div>
-        <h2>Meet the Owner</h2>
-        <p>Hai, aku Ella! BStar aku buat dengan cinta biar kamu bisa merasa nyaman di rumah. Setiap koleksi dipilih dengan hati-hati supaya lembut, adem, dan bikin hari lebih baik.</p>
-        <p>Follow aku di Instagram untuk update terbaru dan behind the scenes.</p>
-      </div>
-      <div class="owner-photo">
-        <img src="assets/owner.png" alt="Owner BStar">
-      </div>
+    <div class="container">
+      <h2>Tentang BStar</h2>
+      <p>BStar dibuat dengan filosofi sederhana: istirahat yang baik dimulai dari pakaian yang nyaman. Kami memilih bahan yang lembut, potongan yang santai, dan desain yang membuat kamu merasa lebih baik di rumah.</p>
     </div>
   </section>
 
   <footer id="contact" class="footer">
-    <div class="container">
+    <div class="container footer-grid">
       <div>
         <strong>BStar Sleepwear</strong>
         <p>Comfort looks good on you.</p>
+        <p class="small">Sudah terjual 300+ set</p>
       </div>
-      <div class="footer-links">
+      <div>
+        <h4>Bantuan</h4>
+        <a href="#">Size Guide</a>
+        <a href="#">Cara Cuci</a>
+        <a href="#">Pengiriman</a>
+        <a href="#">FAQ</a>
+      </div>
+      <div>
+        <h4>Kontak</h4>
         <a href="https://instagram.com/ellfbn._" target="_blank">Instagram @ellfbn._</a>
         <a href="https://wa.me/6282269190930?text=Halo%20kak%2C%20aku%20mau%20tanya%20koleksi%20BStar" target="_blank">WhatsApp</a>
+        <p>hello@bstar.example</p>
       </div>
+      <div>
+        <h4>Info</h4>
+        <a href="#">Kebijakan Privasi</a>
+        <a href="#">Syarat & Ketentuan</a>
+        <a href="#">Pengembalian</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 BStar Sleepwear. All rights reserved.</p>
     </div>
   </footer>
 
