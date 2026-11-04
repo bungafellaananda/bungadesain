@@ -5,91 +5,163 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BStar Sleepwear — Comfort Looks Good on You</title>
   <link rel="stylesheet" href="style.css" />
-  <link rel="icon" href="assets/favicon.png" />
 </head>
 <body>
   <header class="header">
     <div class="container">
       <a href="#" class="logo">BStar</a>
-      <nav class="nav">
+      <nav>
         <a href="#collection">Collection</a>
+        <a href="#reviews">Ulasan</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </nav>
-      <div class="header-actions">
-        <a href="https://instagram.com/ellfbn._" target="_blank" class="icon-link" aria-label="Instagram">IG</a>
-        <button class="cart-btn" id="cartBtn">Tas <span id="cartCount">0</span></button>
+      <div class="header-right">
+        <a href="https://instagram.com/ellfbn._" target="_blank" class="ig-link">Instagram</a>
+        <button id="cartBtn" class="cart-btn">Tas <span id="cartCount">0</span></button>
       </div>
     </div>
   </header>
 
-  <main>
-    <section class="hero">
-      <div class="container">
-        <p class="eyebrow">SLOW DOWN. SOFTEN UP.</p>
-        <h1>Malam nyaman,<br><em>dimulai dari sini.</em></h1>
-        <p class="hero-text">Sleepwear lembut yang bikin waktu istirahat terasa lebih istimewa.</p>
-        <a href="#collection" class="btn">Jelajahi Koleksi</a>
-      </div>
-    </section>
+  <section class="hero">
+    <div class="container">
+      <p class="eyebrow">SLOW DOWN • SOFTEN UP</p>
+      <h1>Malam nyaman,<br><em>dimulai dari sini.</em></h1>
+      <p>Sleepwear lembut, adem, dan stylish untuk waktu istirahatmu.</p>
+      <a href="#collection" class="btn-primary">Lihat Koleksi</a>
+    </div>
+  </section>
 
-    <section id="collection" class="collection">
-      <div class="container">
-        <h2>Temukan mood <em>nyamanmu.</em></h2>
-        <div class="product-grid">
-          <div class="product-card">
-            <div class="product-img" style="background:#f2e7e4;"></div>
-            <h3>Midnight Satin Set</h3>
-            <p>Satin · Relaxed fit</p>
-            <strong>Rp249.000</strong>
-            <button class="add-btn" data-name="Midnight Satin Set" data-price="249000">+ Tambah</button>
+  <section id="collection" class="section">
+    <div class="container">
+      <h2>Koleksi BStar</h2>
+      <p class="section-desc">Pilih mood nyamanmu. Semua bahan dipilih dengan teliti agar lembut di kulit.</p>
+      <div class="product-grid">
+        <!-- Produk 1 -->
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=500&q=80" alt="Midnight Satin Set">
+          <div class="badge">Bestseller</div>
+          <h3>Midnight Satin Set</h3>
+          <p class="desc">Satin lembut, potongan relaxed. Cocok untuk tidur nyenyak atau staycation.</p>
+          <div class="price">Rp249.000</div>
+          <div class="buy-options">
+            <button class="buy-btn" data-name="Midnight Satin Set" data-price="249000" data-qty="1">Beli 1 pcs</button>
+            <button class="buy-btn" data-name="Midnight Satin Set" data-price="249000" data-qty="2">Beli 2 pcs</button>
           </div>
-          <div class="product-card">
-            <div class="product-img" style="background:#e9e2dd;"></div>
-            <h3>Cloud Cotton Pajamas</h3>
-            <p>Cotton · Breathable</p>
-            <strong>Rp219.000</strong>
-            <button class="add-btn" data-name="Cloud Cotton Pajamas" data-price="219000">+ Tambah</button>
+        </div>
+        <!-- Produk 2 -->
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1571513722275-4b41940f54b8?w=500&q=80" alt="Cloud Cotton Pajamas">
+          <div class="badge new">New</div>
+          <h3>Cloud Cotton Pajamas</h3>
+          <p class="desc">Katun breathable yang adem. Nyaman dipakai seharian di rumah.</p>
+          <div class="price">Rp219.000</div>
+          <div class="buy-options">
+            <button class="buy-btn" data-name="Cloud Cotton Pajamas" data-price="219000" data-qty="1">Beli 1 pcs</button>
+            <button class="buy-btn" data-name="Cloud Cotton Pajamas" data-price="219000" data-qty="2">Beli 2 pcs</button>
           </div>
-          <div class="product-card">
-            <div class="product-img" style="background:#fbf8f2;"></div>
-            <h3>Weekend Lounge Set</h3>
-            <p>Lounge set · Easy fit</p>
-            <strong>Rp229.000</strong>
-            <button class="add-btn" data-name="Weekend Lounge Set" data-price="229000">+ Tambah</button>
+        </div>
+        <!-- Produk 3 -->
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=500&q=80" alt="Weekend Lounge Set">
+          <h3>Weekend Lounge Set</h3>
+          <p class="desc">Set santai yang mudah dipadukan. Cocok untuk movie night.</p>
+          <div class="price">Rp229.000</div>
+          <div class="buy-options">
+            <button class="buy-btn" data-name="Weekend Lounge Set" data-price="229000" data-qty="1">Beli 1 pcs</button>
+            <button class="buy-btn" data-name="Weekend Lounge Set" data-price="229000" data-qty="2">Beli 2 pcs</button>
           </div>
-          <div class="product-card">
-            <div class="product-img" style="background:#f2e7e4;"></div>
-            <h3>Rose Cloud Sleep Set</h3>
-            <p>Soft touch · Feminine</p>
-            <strong>Rp259.000</strong>
-            <button class="add-btn" data-name="Rose Cloud Sleep Set" data-price="259000">+ Tambah</button>
+        </div>
+        <!-- Produk 4 -->
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?w=500&q=80" alt="Rose Cloud Sleep Set">
+          <div class="badge">Soft Pick</div>
+          <h3>Rose Cloud Sleep Set</h3>
+          <p class="desc">Sentuhan lembut dengan nuansa feminin. Bikin tidur lebih tenang.</p>
+          <div class="price">Rp259.000</div>
+          <div class="buy-options">
+            <button class="buy-btn" data-name="Rose Cloud Sleep Set" data-price="259000" data-qty="1">Beli 1 pcs</button>
+            <button class="buy-btn" data-name="Rose Cloud Sleep Set" data-price="259000" data-qty="2">Beli 2 pcs</button>
           </div>
-          <div class="product-card">
-            <div class="product-img" style="background:#e9e2dd;"></div>
-            <h3>Slow Morning Shirt</h3>
-            <p>Cotton blend · Airy</p>
-            <strong>Rp179.000</strong>
-            <button class="add-btn" data-name="Slow Morning Shirt" data-price="179000">+ Tambah</button>
+        </div>
+        <!-- Produk 5 -->
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=500&q=80" alt="Slow Morning Shirt">
+          <h3>Slow Morning Shirt</h3>
+          <p class="desc">Kemeja katun ringan untuk pagi yang santai.</p>
+          <div class="price">Rp179.000</div>
+          <div class="buy-options">
+            <button class="buy-btn" data-name="Slow Morning Shirt" data-price="179000" data-qty="1">Beli 1 pcs</button>
+            <button class="buy-btn" data-name="Slow Morning Shirt" data-price="179000" data-qty="2">Beli 2 pcs</button>
           </div>
-          <div class="product-card">
-            <div class="product-img" style="background:#fbf8f2;"></div>
-            <h3>Soft Sunday Set</h3>
-            <p>Matching set · Cozy</p>
-            <strong>Rp239.000</strong>
-            <button class="add-btn" data-name="Soft Sunday Set" data-price="239000">+ Tambah</button>
+        </div>
+        <!-- Produk 6 -->
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=500&q=80" alt="Soft Sunday Set">
+          <div class="badge limited">Limited</div>
+          <h3>Soft Sunday Set</h3>
+          <p class="desc">Matching set yang cozy. Perfect untuk hari Minggu.</p>
+          <div class="price">Rp239.000</div>
+          <div class="buy-options">
+            <button class="buy-btn" data-name="Soft Sunday Set" data-price="239000" data-qty="1">Beli 1 pcs</button>
+            <button class="buy-btn" data-name="Soft Sunday Set" data-price="239000" data-qty="2">Beli 2 pcs</button>
+          </div>
+        </div>
+        <!-- Produk 7 -->
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=500&q=80" alt="Linen Night Set">
+          <h3>Linen Night Set</h3>
+          <p class="desc">Bahan linen yang adem dan natural. Terasa mewah.</p>
+          <div class="price">Rp269.000</div>
+          <div class="buy-options">
+            <button class="buy-btn" data-name="Linen Night Set" data-price="269000" data-qty="1">Beli 1 pcs</button>
+            <button class="buy-btn" data-name="Linen Night Set" data-price="269000" data-qty="2">Beli 2 pcs</button>
+          </div>
+        </div>
+        <!-- Produk 8 -->
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1571513722275-4b41940f54b8?w=500&q=80" alt="Dreamy Short Set">
+          <h3>Dreamy Short Set</h3>
+          <p class="desc">Set celana pendek yang ringan. Ideal untuk cuaca panas.</p>
+          <div class="price">Rp199.000</div>
+          <div class="buy-options">
+            <button class="buy-btn" data-name="Dreamy Short Set" data-price="199000" data-qty="1">Beli 1 pcs</button>
+            <button class="buy-btn" data-name="Dreamy Short Set" data-price="199000" data-qty="2">Beli 2 pcs</button>
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="about" class="about">
-      <div class="container">
-        <h2>Nyaman bukan<br>sekadar <em>pilihan.</em></h2>
-        <p>BStar percaya bahwa istirahat yang baik dimulai dari hal sederhana. Potongan yang santai, sentuhan lembut, dan desain yang bikin kamu merasa jadi diri sendiri.</p>
+  <section id="reviews" class="section reviews">
+    <div class="container">
+      <h2>Ulasan Pembeli</h2>
+      <div class="review-grid">
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p>"Bahannya lembut banget! Tidur jadi lebih nyaman. Recommended!"</p>
+          <strong>— Sinta, Jakarta</strong>
+        </div>
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p>"Packaging rapi dan pengiriman cepat. Set-nya cantik dan adem."</p>
+          <strong>— Dina, Bandung</strong>
+        </div>
+        <div class="review-card">
+          <div class="stars">★★★★☆</div>
+          <p>"Suka banget potongannya yang relaxed. Mau order lagi warna lain."</p>
+          <strong>— Rara, Surabaya</strong>
+        </div>
       </div>
-    </section>
-  </main>
+    </div>
+  </section>
+
+  <section id="about" class="section about">
+    <div class="container">
+      <h2>Tentang BStar</h2>
+      <p>BStar dibuat dengan filosofi sederhana: istirahat yang baik dimulai dari pakaian yang nyaman. Kami memilih bahan yang lembut, potongan yang santai, dan desain yang membuat kamu merasa lebih baik di rumah.</p>
+    </div>
+  </section>
 
   <footer id="contact" class="footer">
     <div class="container">
@@ -99,27 +171,25 @@
       </div>
       <div class="footer-links">
         <a href="https://instagram.com/ellfbn._" target="_blank">Instagram @ellfbn._</a>
-        <a href="https://wa.me/6282269190930?text=Halo%20kak%2C%20aku%20mau%20tanya%20produk%20BStar" target="_blank">WhatsApp</a>
+        <a href="https://wa.me/6282269190930?text=Halo%20kak%2C%20aku%20mau%20tanya%20koleksi%20BStar" target="_blank">WhatsApp</a>
       </div>
     </div>
   </footer>
 
-  <!-- Floating Buttons -->
   <div class="floating">
-    <a href="https://instagram.com/ellfbn._" target="_blank" class="float-btn ig" aria-label="Instagram">IG</a>
-    <a href="https://wa.me/6282269190930?text=Halo%20kak%2C%20aku%20mau%20tanya%20produk%20BStar%20dong" target="_blank" class="float-btn wa" aria-label="WhatsApp">WA</a>
+    <a href="https://instagram.com/ellfbn._" target="_blank" class="float-btn ig">IG</a>
+    <a href="https://wa.me/6282269190930?text=Halo%20kak%2C%20aku%20mau%20tanya%20produk%20BStar" target="_blank" class="float-btn wa">WA</a>
   </div>
 
-  <!-- Cart Drawer -->
   <div class="cart-drawer" id="cartDrawer">
     <div class="cart-header">
       <h3>Tas Belanja</h3>
       <button id="closeCart">×</button>
     </div>
-    <div id="cartItems" class="cart-items"></div>
+    <div id="cartItems"></div>
     <div class="cart-footer">
       <p>Total: <strong id="cartTotal">Rp0</strong></p>
-      <button id="checkoutBtn" class="btn">Pesan via WhatsApp</button>
+      <button id="checkoutBtn" class="btn-primary">Pesan via WhatsApp</button>
     </div>
   </div>
   <div class="overlay" id="overlay"></div>
