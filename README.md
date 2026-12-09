@@ -1,30 +1,23 @@
-# BStar Sleepwear — Website Starter v2
+# BStar Sleepwear — Luxury Refresh
 
-A responsive storefront starter for GitHub Pages. Files are separated into `index.html`, `style.css`, and `script.js`.
+A redesigned GitHub Pages-ready storefront for BStar Sleepwear.
 
-## Included
-- Sparkling welcome intro with skip/continue and session memory
-- Responsive navigation and mobile menu
-- Home, Shop, New Arrivals, Lookbook, Fabric Notes, Testimonials, Journal, Newsletter, FAQ, Contact and footer sections
-- Product grid with category filters, sorting and search
-- Product detail modal with size selection
-- Shopping bag and wishlist saved in localStorage
-- WhatsApp order message builder
-- Responsive layout and reduced-motion support
+## Files
+- `index.html` — page structure and 8-section navigation
+- `style.css` — luxury editorial styling and responsive layouts
+- `script.js` — sparkling intro, mobile navigation, filters, bag and WhatsApp checkout
+- `assets/favicon.svg` — matching browser icon
 
-## Before publishing
-1. Open `script.js` and set `WHATSAPP_NUMBER` to your real WhatsApp number in international format, without `+` or spaces. Example: `6281234567890`.
-2. Replace the demo product names, prices, descriptions and images in the `products` array with your actual catalog.
-3. Replace sample testimonials with verified customer reviews.
-4. Connect the newsletter form to a mailing-list provider if you want to collect email addresses. It is currently demo-only.
-5. Update Instagram/TikTok links in the footer.
-6. Check image licensing and replace remote Unsplash image URLs with your own product photography where possible.
-
-## Publish to GitHub Pages
+## Publish
 1. Download and extract this ZIP.
-2. Upload `index.html`, `style.css`, `script.js`, and `README.md` to the root of your GitHub repository.
-3. In the repository, open **Settings → Pages**.
-4. Choose **Deploy from a branch**, select `main` and `/ (root)`, then save.
-5. Wait for the Pages deployment to finish and open your published URL.
+2. Upload the contents to the root of `bungadesain` (keep `CNAME` and any existing custom assets).
+3. Commit changes to the branch used by GitHub Pages.
+4. Open the published site and hard refresh (Ctrl+Shift+R).
 
-No build step is required. This is a front-end starter; checkout does not process payments. Orders are composed into a WhatsApp message for manual confirmation.
+## Before selling
+- Replace Unsplash inspiration photos with your own product photography.
+- Confirm product names and prices.
+- The WhatsApp number is configured to the number previously listed in the repository README: `+62 822-6919-0930`.
+- Newsletter is a visual demo only; it is not connected to an email service.
+- Cart orders are sent to WhatsApp; no online payment gateway is configured.
+- Fonts are loaded from Google Fonts and need an internet connection.
