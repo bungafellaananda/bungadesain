@@ -1,102 +1,43 @@
-const WA_NUMBER = "6282269190930";
-let cart = [];
-let wishlist = JSON.parse(localStorage.getItem("bstar-wishlist") || "[]");
-
-const $ = s => document.querySelector(s);
-const $$ = s => document.querySelectorAll(s);
-
-function format(n) {
-  return new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(n);
-}
-
-function updateCart() {
-  const el = $("#cartItems");
-  el.innerHTML = "";
-  let total = 0, count = 0;
-  if (cart.length === 0) {
-    el.innerHTML = "<p style='text-align:center;color:#888;padding:40px 0;'>Tas masih kosong</p>";
-  } else {
-    cart.forEach((item, i) => {
-      total += item.price * item.qty;
-      count += item.qty;
-      el.innerHTML += `
-        <div class="cart-item">
-          <div><strong>${item.name}</strong><br><small>${format(item.price)} × ${item.qty}</small></div>
-          <button data-i="${i}" class="rm" style="background:none;border:none;color:#c00;cursor:pointer;">Hapus</button>
-        </div>`;
-    });
-  }
-  $("#cartTotal").textContent = format(total);
-  $("#cartCount").textContent = count;
-}
-
-function openCart() { $("#cartDrawer").classList.add("open"); $("#overlay").classList.add("show"); }
-function closeCart() { $("#cartDrawer").classList.remove("open"); $("#overlay").classList.remove("show"); }
-
-$("#cartBtn").onclick = openCart;
-$("#closeCart").onclick = closeCart;
-$("#overlay").onclick = closeCart;
-
-$$(".buy-btn").forEach(btn => {
-  btn.onclick = () => {
-    const name = btn.dataset.name;
-    const price = Number(btn.dataset.price);
-    const qty = Number(btn.dataset.qty);
-    const exist = cart.find(x => x.name === name);
-    if (exist) exist.qty += qty;
-    else cart.push({ name, price, qty });
-    updateCart();
-    openCart();
-  };
-});
-
-$("#cartItems").onclick = e => {
-  if (e.target.classList.contains("rm")) {
-    cart.splice(Number(e.target.dataset.i), 1);
-    updateCart();
-  }
-};
-
-$("#checkoutBtn").onclick = () => {
-  if (!cart.length) return alert("Tas masih kosong");
-  let msg = "Halo kak, aku mau pesan:\n";
-  cart.forEach(i => msg += `- ${i.name} × ${i.qty} (${format(i.price)})\n`);
-  msg += `\nTotal: ${$("#cartTotal").textContent}`;
-  window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
-};
-
-// Wishlist
-function updateHearts() {
-  $$(".heart").forEach(btn => {
-    const id = btn.dataset.id;
-    if (wishlist.includes(id)) {
-      btn.classList.add("active");
-      btn.textContent = "♥";
-    } else {
-      btn.classList.remove("active");
-      btn.textContent = "♡";
-    }
-  });
-}
-
-$$(".heart").forEach(btn => {
-  btn.onclick = () => {
-    const id = btn.dataset.id;
-    if (wishlist.includes(id)) {
-      wishlist = wishlist.filter(x => x !== id);
-    } else {
-      wishlist.push(id);
-    }
-    localStorage.setItem("bstar-wishlist", JSON.stringify(wishlist));
-    updateHearts();
-  };
-});
-
-// Fake view counter (naik sedikit tiap load)
-let views = Number(localStorage.getItem("bstar-views") || 1248);
-views += Math.floor(Math.random() * 3) + 1;
-localStorage.setItem("bstar-views", views);
-$("#viewCount").textContent = views.toLocaleString("id-ID");
-
-updateHearts();
-updateCart();
+// BStar Sleepwear starter storefront. Replace demo products, WhatsApp number and social links before launch.
+const WHATSAPP_NUMBER = ''; // Example: '6281234567890' (country code, no + or spaces)
+const money = n => new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n);
+const products = [
+ {id:1,name:'The Sunday Set',category:'set',label:'BEST SELLER',price:289000,old:329000,desc:'An easy matching set for slow mornings and restful nights. Relaxed silhouette with a timeless feel.',img:'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=850&q=85'},
+ {id:2,name:'Cloud Nine Robe',category:'robe',label:'NEW',price:319000,desc:'A light layer to wrap yourself in after a long day. Soft, simple, and effortlessly lovely.',img:'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=850&q=85'},
+ {id:3,name:'Everyday Lounge Set',category:'daily',label:'BSTAR PICK',price:259000,desc:'Your favorite off-duty uniform. Made for lounging, reading, and everything in between.',img:'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=850&q=85'},
+ {id:4,name:'Soft Hour Pajamas',category:'set',label:'NEW',price:299000,desc:'A classic button-up inspired set for a little extra charm at bedtime.',img:'https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=850&q=85'},
+ {id:5,name:'Sunday Morning Wrap',category:'robe',label:'LIMITED EDIT',price:349000,desc:'A graceful wrap layer for those unhurried mornings and cozy evenings.',img:'https://images.unsplash.com/photo-1616486029423-aaa4789e8c9a?auto=format&fit=crop&w=850&q=85'},
+ {id:6,name:'The Reset Shorts Set',category:'set',label:'EASY COMFORT',price:239000,desc:'A breezy short set that keeps comfort at the heart of your downtime.',img:'https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&w=850&q=85'},
+ {id:7,name:'Off-Duty Pants',category:'daily',label:'EVERYDAY',price:199000,desc:'An easy lounge staple to mix, match, and reach for again and again.',img:'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=850&q=85'},
+ {id:8,name:'The Cozy Layer',category:'daily',label:'BSTAR PICK',price:229000,desc:'A relaxed layer for a softer start and a slower finish to your day.',img:'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=850&q=85'}
+];
+let filter='all', query='', selectedSize='M';
+let cart=JSON.parse(localStorage.getItem('bstarCart')||'[]'), wishlist=JSON.parse(localStorage.getItem('bstarWishlist')||'[]');
+const $=s=>document.querySelector(s);
+function save(){localStorage.setItem('bstarCart',JSON.stringify(cart));localStorage.setItem('bstarWishlist',JSON.stringify(wishlist));updateCounts()}
+function toast(msg){const el=$('#toast');el.textContent=msg;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),2200)}
+function updateCounts(){$('#cartCount').textContent=cart.reduce((a,x)=>a+x.qty,0);$('#wishCount').textContent=wishlist.length;$('#bagLabel').textContent=`(${cart.reduce((a,x)=>a+x.qty,0)})`;$('#wishLabel').textContent=`(${wishlist.length})`}
+function renderProducts(){let list=products.filter(p=>(filter==='all'||p.category===filter)&&(`${p.name} ${p.desc} ${p.category}`).toLowerCase().includes(query.toLowerCase()));const sort=$('#sortSelect').value;if(sort==='low')list.sort((a,b)=>a.price-b.price);if(sort==='high')list.sort((a,b)=>b.price-a.price);$('#productGrid').innerHTML=list.map(p=>`<article class="product-card"><div class="product-image" data-detail="${p.id}"><img loading="lazy" src="${p.img}" alt="${p.name}"><span class="product-tag">${p.label}</span><button class="wish-btn ${wishlist.includes(p.id)?'saved':''}" data-wish="${p.id}" aria-label="Add ${p.name} to wishlist">${wishlist.includes(p.id)?'♥':'♡'}</button><button class="quick-add" data-quick="${p.id}">QUICK ADD +</button></div><div class="product-info"><span class="product-category">${p.category.toUpperCase()}</span><h3 class="product-name">${p.name}</h3><span class="product-price">${money(p.price)} ${p.old?`<del>${money(p.old)}</del>`:''}</span></div></article>`).join('');$('#emptyState').hidden=list.length>0}
+function addCart(id,size='M'){const found=cart.find(x=>x.id===id&&x.size===size);if(found)found.qty++;else cart.push({id,size,qty:1});save();renderCart();toast('Added to your bag ✦')}
+function toggleWish(id){wishlist=wishlist.includes(id)?wishlist.filter(x=>x!==id):[...wishlist,id];save();renderProducts();renderWishlist();toast(wishlist.includes(id)?'Saved to your wishlist ♡':'Removed from wishlist')}
+function renderCart(){const el=$('#cartItems');if(!cart.length){el.innerHTML='<p class="drawer-empty">Your bag is waiting for a little comfort. ✦</p>';$('#cartSubtotal').textContent=money(0);return}el.innerHTML=cart.map(x=>{const p=products.find(p=>p.id===x.id);return `<div class="cart-row"><img src="${p.img}" alt=""><div><b>${p.name}</b><small>Size: ${x.size} · ${money(p.price)}</small><div class="qty-controls"><button data-qty="${p.id}|${x.size}|-1">−</button><span>${x.qty}</span><button data-qty="${p.id}|${x.size}|1">+</button></div></div><button class="remove-item" data-remove="${p.id}|${x.size}">×</button></div>`}).join('');$('#cartSubtotal').textContent=money(cart.reduce((a,x)=>a+products.find(p=>p.id===x.id).price*x.qty,0))}
+function renderWishlist(){const el=$('#wishlistItems');const list=products.filter(p=>wishlist.includes(p.id));el.innerHTML=list.length?list.map(p=>`<div class="wish-row"><img src="${p.img}" alt=""><div><b>${p.name}</b><small>${money(p.price)}</small><button data-wish-remove="${p.id}">REMOVE · ADD TO BAG</button></div></div>`).join(''):'<p class="drawer-empty">Your wishlist is a little empty. Save the pieces you love. ♡</p>'}
+function openProduct(id){const p=products.find(p=>p.id===id);$('#productModalContent').innerHTML=`<div class="modal-product"><img src="${p.img}" alt="${p.name}"><div><p class="eyebrow">${p.label} · BSTAR SLEEPWEAR</p><h3>${p.name}</h3><b>${money(p.price)}</b><p>${p.desc}</p><p class="product-category">CHOOSE YOUR SIZE</p><div class="size-options">${['S','M','L','XL'].map(s=>`<button data-size="${s}" class="${s===selectedSize?'selected':''}">${s}</button>`).join('')}</div><button class="btn btn-dark full" id="modalAdd">ADD TO BAG ↗</button><p>Need help choosing? Message our team for a size recommendation.</p></div></div>`;$('#productModal').classList.add('open');$('#productModal').dataset.product=id}
+function openPanel(id){document.querySelectorAll('.drawer,.search-panel').forEach(x=>x.classList.remove('open'));$('#'+id).classList.add('open');document.body.classList.add('locked')}
+function closePanel(id){$('#'+id).classList.remove('open');if(!document.querySelector('.drawer.open,.search-panel.open,.modal-backdrop.open'))document.body.classList.remove('locked')}
+function waLink(text){return WHATSAPP_NUMBER?`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`:`https://wa.me/?text=${encodeURIComponent(text)}`}
+// Intro sparkle field
+for(let i=0;i<70;i++){const s=document.createElement('span');s.className='spark';s.textContent=Math.random()>.5?'✦':'·';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.fontSize=(7+Math.random()*14)+'px';s.style.setProperty('--dur',(1.2+Math.random()*2.8)+'s');s.style.animationDelay=(-Math.random()*4)+'s';$('#introStars').appendChild(s)}
+function leaveIntro(){const intro=$('#intro');intro.classList.add('hide');setTimeout(()=>intro.remove(),900);sessionStorage.setItem('bstarIntroSeen','1')}
+if(sessionStorage.getItem('bstarIntroSeen'))$('#intro').remove();$('#enterSite').addEventListener('click',leaveIntro);$('#skipIntro').addEventListener('click',leaveIntro);setTimeout(()=>{if($('#intro'))leaveIntro()},6500);
+$('#productGrid').addEventListener('click',e=>{const wish=e.target.closest('[data-wish]'),quick=e.target.closest('[data-quick]'),detail=e.target.closest('[data-detail]');if(wish){e.stopPropagation();toggleWish(+wish.dataset.wish)}else if(quick){e.stopPropagation();openProduct(+quick.dataset.quick)}else if(detail)openProduct(+detail.dataset.detail)});
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;filter=b.dataset.filter;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));renderProducts()});
+document.querySelectorAll('[data-jump-filter]').forEach(a=>a.addEventListener('click',()=>{filter=a.dataset.jumpFilter;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x.dataset.filter===filter));renderProducts()}));
+$('#sortSelect').addEventListener('change',renderProducts);$('#searchOpen').addEventListener('click',()=>openPanel('searchPanel'));$('#searchInput').addEventListener('input',e=>{query=e.target.value;filter='all';document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x.dataset.filter==='all'));renderProducts()});$('#cartOpen').addEventListener('click',()=>{renderCart();openPanel('cartDrawer')});$('#wishlistOpen').addEventListener('click',()=>{renderWishlist();openPanel('wishlistDrawer')});
+document.addEventListener('click',e=>{const c=e.target.closest('[data-close]');if(c)closePanel(c.dataset.close);const qty=e.target.closest('[data-qty]');if(qty){const [id,size,delta]=qty.dataset.qty.split('|');const item=cart.find(x=>x.id===+id&&x.size===size);item.qty+=+delta;if(item.qty<=0)cart=cart.filter(x=>x!==item);save();renderCart()}const rm=e.target.closest('[data-remove]');if(rm){const [id,size]=rm.dataset.remove.split('|');cart=cart.filter(x=>!(x.id===+id&&x.size===size));save();renderCart()}const wr=e.target.closest('[data-wish-remove]');if(wr){toggleWish(+wr.dataset.wishRemove);renderWishlist()}const size=e.target.closest('[data-size]');if(size){selectedSize=size.dataset.size;document.querySelectorAll('[data-size]').forEach(x=>x.classList.toggle('selected',x===size))}});
+$('#productModal').addEventListener('click',e=>{if(e.target.id==='productModal'||e.target.closest('[data-close="productModal"]')){$('#productModal').classList.remove('open');document.body.classList.remove('locked')}});$('#productModalContent').addEventListener('click',e=>{if(e.target.id==='modalAdd'){addCart(+$(`#productModal`).dataset.product,selectedSize);$('#productModal').classList.remove('open');document.body.classList.remove('locked')}});
+$('#checkoutButton').addEventListener('click',()=>{if(!cart.length){toast('Your bag is empty');return}const lines=cart.map(x=>{const p=products.find(p=>p.id===x.id);return `${p.name} (Size ${x.size}) x${x.qty} — ${money(p.price*x.qty)}`});const total=cart.reduce((a,x)=>a+products.find(p=>p.id===x.id).price*x.qty,0);window.open(waLink(`Hello BStar! I would like to order:\n${lines.join('\n')}\nTotal: ${money(total)}\nPlease share the next steps. Thank you!`),'_blank','noopener')});
+$('#newsletterForm').addEventListener('submit',e=>{e.preventDefault();$('#newsletterMessage').textContent='Thank you! Newsletter signup is in demo mode — connect a mailing-list service to collect emails.';$('#newsletterEmail').value=''});
+$('#langToggle').addEventListener('click',()=>toast('Bilingual labels are a starter placeholder. Add translated copy before launch.'));
+const contactText='Hello BStar! I would love to know more about your sleepwear collection.';$('#contactWhatsApp').href=waLink(contactText);$('#floatingWa').href=waLink(contactText);$('#year').textContent=new Date().getFullYear();$('#mobileToggle').addEventListener('click',()=>$('#mainNav').classList.toggle('open'));document.querySelectorAll('#mainNav a').forEach(a=>a.addEventListener('click',()=>$('#mainNav').classList.remove('open')));
+updateCounts();renderProducts();renderCart();renderWishlist();

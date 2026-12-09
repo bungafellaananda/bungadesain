@@ -1,203 +1,43 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#32151f"><meta name="description" content="BStar Sleepwear — comfort looks good on you. Discover soft, timeless sleepwear.">
   <title>BStar Sleepwear — Comfort Looks Good on You</title>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="header">
-    <div class="container">
-      <a href="#" class="logo">BStar</a>
-      <nav>
-        <a href="#lookbook">Lookbook</a>
-        <a href="#collection">Collection</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <div class="header-right">
-        <span class="stats">👁 <span id="viewCount">1.248</span> dilihat</span>
-        <a href="https://instagram.com/ellfbn._" target="_blank" class="ig-link">Instagram</a>
-        <button id="cartBtn" class="cart-btn">Tas <span id="cartCount">0</span></button>
-      </div>
-    </div>
+  <div class="intro" id="intro" aria-label="BStar introduction"><div class="intro-stars" id="introStars"></div><div class="intro-mark">B<span>✦</span></div><p class="intro-name">BStar</p><p class="intro-line">COMFORT LOOKS GOOD ON YOU</p><button id="enterSite" class="intro-enter">EXPLORE COLLECTION <span>↗</span></button><button id="skipIntro" class="skip-intro">Skip intro</button></div>
+  <div class="announcement">A LITTLE COMFORT, A LOT OF LOVE · DISCOVER YOUR NEW FAVORITE</div>
+  <header class="site-header"><a class="brand" href="#home" aria-label="BStar home"><span class="brand-star">✦</span><span>BSTAR<small>SLEEPWEAR</small></span></a>
+    <button class="mobile-toggle" id="mobileToggle" aria-label="Open menu">☰</button>
+    <nav class="main-nav" id="mainNav"><a href="#home">Home</a><a href="#shop">Shop all</a><a href="#new">New arrivals</a><a href="#lookbook">Lookbook</a><a href="#about">Our story</a><a href="#journal">Journal</a><a href="#contact">Contact</a></nav>
+    <div class="header-actions"><button class="text-action" id="langToggle">ID / EN</button><button class="icon-action" id="searchOpen" aria-label="Search">⌕</button><button class="icon-action" id="wishlistOpen" aria-label="Wishlist">♡<i id="wishCount">0</i></button><button class="icon-action bag-button" id="cartOpen" aria-label="Shopping bag">♧<i id="cartCount">0</i></button></div>
   </header>
-
-  <section class="hero">
-    <div class="container">
-      <p class="eyebrow">SLOW DOWN • SOFTEN UP</p>
-      <h1>Malam nyaman,<br><em>dimulai dari sini.</em></h1>
-      <p>Sleepwear lembut, adem, dan stylish untuk waktu istirahatmu.</p>
-      <a href="#collection" class="btn-primary">Lihat Koleksi</a>
-      <p class="sold">Sudah terjual <strong>300+</strong> set</p>
-    </div>
-  </section>
-
-  <!-- Cinematic Lookbook Slider -->
-  <section id="lookbook" class="section lookbook">
-    <div class="container">
-      <h2>The BStar Lookbook</h2>
-      <p class="section-desc">Swipe untuk melihat suasana cozy kami</p>
-    </div>
-    <div class="lookbook-slider">
-      <div class="slide">
-        <video autoplay muted loop playsinline>
-          <source src="https://videos.pexels.com/video-files/7578543/7578543-hd_1920_1080_25fps.mp4" type="video/mp4">
-        </video>
-        <div class="slide-caption">Soft Moments</div>
-      </div>
-      <div class="slide">
-        <img src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=1200&q=80" alt="Look 1">
-        <div class="slide-caption">Night In</div>
-      </div>
-      <div class="slide">
-        <img src="https://images.unsplash.com/photo-1571513722275-4b41940f54b8?w=1200&q=80" alt="Look 2">
-        <div class="slide-caption">Cloud Soft</div>
-      </div>
-      <div class="slide">
-        <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=1200&q=80" alt="Look 3">
-        <div class="slide-caption">Slow Morning</div>
-      </div>
-      <div class="slide">
-        <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?w=1200&q=80" alt="Look 4">
-        <div class="slide-caption">Easy Days</div>
-      </div>
-    </div>
-  </section>
-
-  <section id="collection" class="section">
-    <div class="container">
-      <h2>Koleksi BStar</h2>
-      <p class="section-desc">Pilih mood nyamanmu.</p>
-      <div class="product-grid">
-        <div class="product-card">
-          <button class="heart" data-id="1">♡</button>
-          <img src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=500&q=80" alt="Midnight Satin Set">
-          <h3>Midnight Satin Set</h3>
-          <p class="desc">Satin lembut, potongan relaxed.</p>
-          <div class="price">Rp249.000</div>
-          <div class="buy-options">
-            <button class="buy-btn" data-name="Midnight Satin Set" data-price="249000" data-qty="1">Beli 1 pcs</button>
-            <button class="buy-btn" data-name="Midnight Satin Set" data-price="249000" data-qty="2">Beli 2 pcs</button>
-          </div>
-        </div>
-        <div class="product-card">
-          <button class="heart" data-id="2">♡</button>
-          <img src="https://images.unsplash.com/photo-1571513722275-4b41940f54b8?w=500&q=80" alt="Cloud Cotton">
-          <h3>Cloud Cotton Pajamas</h3>
-          <p class="desc">Katun breathable yang adem.</p>
-          <div class="price">Rp219.000</div>
-          <div class="buy-options">
-            <button class="buy-btn" data-name="Cloud Cotton Pajamas" data-price="219000" data-qty="1">Beli 1 pcs</button>
-            <button class="buy-btn" data-name="Cloud Cotton Pajamas" data-price="219000" data-qty="2">Beli 2 pcs</button>
-          </div>
-        </div>
-        <div class="product-card">
-          <button class="heart" data-id="3">♡</button>
-          <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=500&q=80" alt="Weekend Lounge">
-          <h3>Weekend Lounge Set</h3>
-          <p class="desc">Set santai yang mudah dipadukan.</p>
-          <div class="price">Rp229.000</div>
-          <div class="buy-options">
-            <button class="buy-btn" data-name="Weekend Lounge Set" data-price="229000" data-qty="1">Beli 1 pcs</button>
-            <button class="buy-btn" data-name="Weekend Lounge Set" data-price="229000" data-qty="2">Beli 2 pcs</button>
-          </div>
-        </div>
-        <div class="product-card">
-          <button class="heart" data-id="4">♡</button>
-          <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?w=500&q=80" alt="Rose Cloud">
-          <h3>Rose Cloud Sleep Set</h3>
-          <p class="desc">Sentuhan lembut nuansa feminin.</p>
-          <div class="price">Rp259.000</div>
-          <div class="buy-options">
-            <button class="buy-btn" data-name="Rose Cloud Sleep Set" data-price="259000" data-qty="1">Beli 1 pcs</button>
-            <button class="buy-btn" data-name="Rose Cloud Sleep Set" data-price="259000" data-qty="2">Beli 2 pcs</button>
-          </div>
-        </div>
-        <div class="product-card">
-          <button class="heart" data-id="5">♡</button>
-          <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=500&q=80" alt="Slow Morning">
-          <h3>Slow Morning Shirt</h3>
-          <p class="desc">Kemeja katun ringan untuk pagi.</p>
-          <div class="price">Rp179.000</div>
-          <div class="buy-options">
-            <button class="buy-btn" data-name="Slow Morning Shirt" data-price="179000" data-qty="1">Beli 1 pcs</button>
-            <button class="buy-btn" data-name="Slow Morning Shirt" data-price="179000" data-qty="2">Beli 2 pcs</button>
-          </div>
-        </div>
-        <div class="product-card">
-          <button class="heart" data-id="6">♡</button>
-          <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=500&q=80" alt="Soft Sunday">
-          <h3>Soft Sunday Set</h3>
-          <p class="desc">Matching set yang cozy.</p>
-          <div class="price">Rp239.000</div>
-          <div class="buy-options">
-            <button class="buy-btn" data-name="Soft Sunday Set" data-price="239000" data-qty="1">Beli 1 pcs</button>
-            <button class="buy-btn" data-name="Soft Sunday Set" data-price="239000" data-qty="2">Beli 2 pcs</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="about" class="section about">
-    <div class="container">
-      <h2>Tentang BStar</h2>
-      <p>BStar dibuat dengan filosofi sederhana: istirahat yang baik dimulai dari pakaian yang nyaman. Kami memilih bahan yang lembut, potongan yang santai, dan desain yang membuat kamu merasa lebih baik di rumah.</p>
-    </div>
-  </section>
-
-  <footer id="contact" class="footer">
-    <div class="container footer-grid">
-      <div>
-        <strong>BStar Sleepwear</strong>
-        <p>Comfort looks good on you.</p>
-        <p class="small">Sudah terjual 300+ set</p>
-      </div>
-      <div>
-        <h4>Bantuan</h4>
-        <a href="#">Size Guide</a>
-        <a href="#">Cara Cuci</a>
-        <a href="#">Pengiriman</a>
-        <a href="#">FAQ</a>
-      </div>
-      <div>
-        <h4>Kontak</h4>
-        <a href="https://instagram.com/ellfbn._" target="_blank">Instagram @ellfbn._</a>
-        <a href="https://wa.me/6282269190930?text=Halo%20kak%2C%20aku%20mau%20tanya%20koleksi%20BStar" target="_blank">WhatsApp</a>
-        <p>hello@bstar.example</p>
-      </div>
-      <div>
-        <h4>Info</h4>
-        <a href="#">Kebijakan Privasi</a>
-        <a href="#">Syarat & Ketentuan</a>
-        <a href="#">Pengembalian</a>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <p>© 2026 BStar Sleepwear. All rights reserved.</p>
-    </div>
-  </footer>
-
-  <div class="floating">
-    <a href="https://instagram.com/ellfbn._" target="_blank" class="float-btn ig">IG</a>
-    <a href="https://wa.me/6282269190930?text=Halo%20kak%2C%20aku%20mau%20tanya%20produk%20BStar" target="_blank" class="float-btn wa">WA</a>
-  </div>
-
-  <div class="cart-drawer" id="cartDrawer">
-    <div class="cart-header">
-      <h3>Tas Belanja</h3>
-      <button id="closeCart">×</button>
-    </div>
-    <div id="cartItems"></div>
-    <div class="cart-footer">
-      <p>Total: <strong id="cartTotal">Rp0</strong></p>
-      <button id="checkoutBtn" class="btn-primary">Pesan via WhatsApp</button>
-    </div>
-  </div>
-  <div class="overlay" id="overlay"></div>
-
+  <main>
+    <section class="hero" id="home"><div class="hero-copy"><p class="eyebrow">SLOW MORNINGS · SOFTER NIGHTS</p><h1>Rest is your<br><em>beautiful</em> ritual.</h1><p class="hero-desc">Thoughtfully chosen sleepwear for the moments that belong only to you. Soft textures, easy silhouettes, everyday comfort.</p><div class="hero-buttons"><a class="btn btn-dark" href="#shop">SHOP THE COLLECTION <span>↗</span></a><a class="under-link" href="#about">Discover BStar</a></div><div class="hero-note"><span>✦</span> Made for your softer side</div></div><div class="hero-visual"><div class="hero-photo"></div><div class="hero-stamp">SLEEP<br>BEAUTIFULLY<br><b>✦</b></div><div class="hero-caption">THE SOFT HOURS — VOL. 01</div></div></section>
+    <div class="ticker"><div>SOFTNESS YOU CAN FEEL <span>✦</span> COMFORT IN EVERY DETAIL <span>✦</span> YOUR EVERYDAY ESCAPE <span>✦</span> SOFTNESS YOU CAN FEEL <span>✦</span> COMFORT IN EVERY DETAIL <span>✦</span></div></div>
+    <section class="section collection-section" id="shop"><div class="section-heading"><div><p class="eyebrow">THE BSTAR EDIT</p><h2>Find your <em>comfort.</em></h2></div><a class="under-link" href="#all-products">VIEW ALL PRODUCTS ↗</a></div>
+      <div class="shop-toolbar"><div class="filters" id="filters"><button class="filter active" data-filter="all">All pieces</button><button class="filter" data-filter="set">Sleep sets</button><button class="filter" data-filter="robe">Robes</button><button class="filter" data-filter="daily">Lounge</button></div><label class="sort-wrap">Sort by <select id="sortSelect"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></label></div>
+      <div class="product-grid" id="productGrid"></div><p class="empty-state" id="emptyState" hidden>No pieces found. Try another search.</p>
+    </section>
+    <section class="editorial" id="new"><div class="editorial-image"></div><div class="editorial-copy"><p class="eyebrow">JUST LANDED · 01 / 03</p><h2>Meet your new<br><em>wind-down</em> uniform.</h2><p>Easy pieces, thoughtful details, and colors that feel like a deep breath. Your next favorite is waiting.</p><a class="btn btn-light" href="#shop">DISCOVER NEW ARRIVALS ↗</a></div></section>
+    <section class="section categories"><div class="section-heading"><div><p class="eyebrow">A MOOD FOR EVERY MOMENT</p><h2>Shop by <em>feeling.</em></h2></div></div><div class="category-grid"><a class="category-card cat-one" href="#shop" data-jump-filter="set"><span>01 / THE SETS</span><b>Sleep sets</b><i>Explore ↗</i></a><a class="category-card cat-two" href="#shop" data-jump-filter="robe"><span>02 / THE LAYERS</span><b>Robes & wraps</b><i>Explore ↗</i></a><a class="category-card cat-three" href="#shop" data-jump-filter="daily"><span>03 / THE SLOW DAYS</span><b>Lounge edit</b><i>Explore ↗</i></a></div></section>
+    <section class="lookbook" id="lookbook"><div class="lookbook-top"><p class="eyebrow">A LITTLE INSPIRATION</p><h2>The art of <em>slowing down.</em></h2><p>Little rituals. Gentle mornings. Unhurried evenings.</p></div><div class="lookbook-grid"><div class="look-img look-a"></div><div class="look-img look-b"></div><div class="look-img look-c"></div><div class="look-quote">“Make room for<br>the <em>softer</em> things.”<span>THE BSTAR WAY ✦</span></div></div></section>
+    <section class="section fabric" id="fabric"><div class="fabric-image"></div><div class="fabric-copy"><p class="eyebrow">DETAILS THAT MATTER</p><h2>Feel-good<br><em>from the first touch.</em></h2><p>We believe comfort begins with the little things: relaxed fits, wearable colors, and fabrics selected to make your off-duty hours feel special.</p><a class="under-link" href="#faq">GET TO KNOW OUR DETAILS ↗</a></div></section>
+    <section class="section testimonials" id="reviews"><p class="eyebrow">KIND WORDS, SOFT HEARTS</p><h2>Love notes from <em>you.</em></h2><div class="review-grid"><article><div class="stars">★★★★★</div><p>“The kind of set I want to wear all weekend. So comfy and pretty!”</p><b>— A little love note</b></article><article><div class="stars">★★★★★</div><p>“The details feel thoughtful. It made my slow mornings even better.”</p><b>— BStar community</b></article><article><div class="stars">★★★★★</div><p>“Beautiful, simple, and easy to reach for every night.”</p><b>— Happy customer</b></article></div><p class="review-note">Sample testimonials — replace with verified customer reviews before publishing.</p></section>
+    <section class="journal section" id="journal"><div class="section-heading"><div><p class="eyebrow">THE SLOW LIVING NOTES</p><h2>A softer kind of <em>everyday.</em></h2></div></div><div class="journal-grid"><article><div class="journal-img journal-a"></div><small>RITUALS · 3 MIN READ</small><h3>How to make your evening feel like a reset</h3><a href="#newsletter">READ THE NOTE ↗</a></article><article><div class="journal-img journal-b"></div><small>STYLE NOTES · 4 MIN READ</small><h3>One cozy set, more ways to unwind</h3><a href="#newsletter">READ THE NOTE ↗</a></article><article><div class="journal-img journal-c"></div><small>SELF CARE · 2 MIN READ</small><h3>A gentle start to a slower morning</h3><a href="#newsletter">READ THE NOTE ↗</a></article></div></section>
+    <section class="newsletter" id="newsletter"><p class="eyebrow">LETTERS FROM THE SOFTER SIDE</p><h2>A little note of <em>comfort.</em></h2><p>Be the first to hear about new drops, little stories, and special treats.</p><form id="newsletterForm"><input type="email" id="newsletterEmail" placeholder="Your email address" required><button type="submit">JOIN THE LIST ↗</button></form><small id="newsletterMessage">By subscribing, you agree to receive BStar updates.</small></section>
+    <section class="section faq" id="faq"><div class="faq-intro"><p class="eyebrow">HERE TO HELP</p><h2>A few things<br><em>you may wonder.</em></h2><a class="under-link" href="#contact">STILL NEED HELP? ↗</a></div><div class="faq-list"><details><summary>How do I choose my size?<span>＋</span></summary><p>Check the size guide included in each product listing. If you are between sizes, contact our team before ordering.</p></details><details><summary>How should I care for my sleepwear?<span>＋</span></summary><p>Always follow the care label on the garment. For delicate fabrics, use a gentle wash cycle and avoid high heat.</p></details><details><summary>Can I change or cancel my order?<span>＋</span></summary><p>Contact our team as soon as possible. Changes depend on whether your order has already been processed.</p></details><details><summary>How can I track my order?<span>＋</span></summary><p>Tracking details can be shared by our team once your order has been shipped.</p></details></div></section>
+    <section class="contact-band" id="contact"><div><p class="eyebrow">A HELLO IS ALWAYS WELCOME</p><h2>Let's make your<br>day a little <em>softer.</em></h2></div><a class="btn btn-light" id="contactWhatsApp" href="https://wa.me/" target="_blank" rel="noopener">CHAT WITH BSTAR ↗</a></section>
+  </main>
+  <footer class="footer" id="about"><div class="footer-brand"><a class="brand brand-footer" href="#home"><span class="brand-star">✦</span><span>BSTAR<small>SLEEPWEAR</small></span></a><p>Comfort looks good on you.<br>Made for the moments that matter.</p></div><div><b>EXPLORE</b><a href="#shop">Shop all</a><a href="#new">New arrivals</a><a href="#lookbook">Lookbook</a><a href="#journal">Journal</a></div><div><b>THE BRAND</b><a href="#about">Our story</a><a href="#fabric">Fabric notes</a><a href="#reviews">Kind words</a><a href="#faq">FAQ</a></div><div><b>FOLLOW ALONG</b><a href="#contact">Instagram</a><a href="#contact">TikTok</a><a href="#contact">WhatsApp</a></div><div class="footer-bottom"><span>© <span id="year"></span> BSTAR SLEEPWEAR. MADE WITH CARE.</span><a href="#home">BACK TO TOP ↑</a></div></footer>
+  <div class="search-panel" id="searchPanel"><button class="panel-close" data-close="searchPanel">×</button><p class="eyebrow">FIND YOUR FAVORITE</p><input id="searchInput" type="search" placeholder="Search sleepwear, robes, lounge..."><p class="search-hint">Try “sleep set” or “robe”</p></div>
+  <aside class="drawer" id="cartDrawer"><div class="drawer-head"><h3>Your bag <span id="bagLabel">(0)</span></h3><button class="panel-close" data-close="cartDrawer">×</button></div><div id="cartItems" class="drawer-content"></div><div class="drawer-foot"><div class="subtotal"><span>Subtotal</span><b id="cartSubtotal">Rp0</b></div><button class="btn btn-dark full" id="checkoutButton">CHECK OUT VIA WHATSAPP ↗</button><small>Shipping and payment details will be confirmed by our team.</small></div></aside>
+  <aside class="drawer" id="wishlistDrawer"><div class="drawer-head"><h3>Your wishlist <span id="wishLabel">(0)</span></h3><button class="panel-close" data-close="wishlistDrawer">×</button></div><div id="wishlistItems" class="drawer-content"></div></aside>
+  <div class="modal-backdrop" id="productModal"><div class="product-modal"><button class="panel-close modal-x" data-close="productModal">×</button><div id="productModalContent"></div></div></div>
+  <div class="toast" id="toast"></div><a class="floating-wa" id="floatingWa" href="https://wa.me/" target="_blank" rel="noopener" aria-label="Chat with BStar">✆</a>
   <script src="script.js"></script>
-</body>
-</html>
+</body></html>
