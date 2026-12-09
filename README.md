@@ -1,23 +1,20 @@
-# BStar Sleepwear — Luxury Refresh
+# by.bfe — Website Update
 
-A redesigned GitHub Pages-ready storefront for BStar Sleepwear.
+ZIP ini berisi versi website dengan bagian statistik, ulasan pelanggan, profil owner, dan tombol WhatsApp/Instagram.
 
-## Files
-- `index.html` — page structure and 8-section navigation
-- `style.css` — luxury editorial styling and responsive layouts
-- `script.js` — sparkling intro, mobile navigation, filters, bag and WhatsApp checkout
-- `assets/favicon.svg` — matching browser icon
+## Isi ZIP
+- `index.html` — halaman website
+- `style.css` — tampilan responsif
+- `script.js` — interaksi website
+- `assets/owner-bunga.webp` — foto owner yang diberikan
+- `assets/favicon.svg` — favicon
 
-## Publish
-1. Download and extract this ZIP.
-2. Upload the contents to the root of `bungadesain` (keep `CNAME` and any existing custom assets).
-3. Commit changes to the branch used by GitHub Pages.
-4. Open the published site and hard refresh (Ctrl+Shift+R).
+## Sebelum dipublikasikan
+1. Ekstrak ZIP dan unggah isi folder ke root repository GitHub Pages.
+2. Pertahankan file `CNAME` lama jika memakai custom domain.
+3. Ulasan pelanggan saat ini hanya contoh layout; ganti dengan ulasan asli pembeli.
+4. Angka 300+ pembeli dan 20.000 pengunjung mengikuti data yang diberikan.
+5. WhatsApp: 082269190930. Instagram: @ellfbn._.
+6. Tanggal berdiri ditampilkan sebagai 01 November 2026 sesuai informasi yang diberikan.
 
-## Before selling
-- Replace Unsplash inspiration photos with your own product photography.
-- Confirm product names and prices.
-- The WhatsApp number is configured to the number previously listed in the repository README: `+62 822-6919-0930`.
-- Newsletter is a visual demo only; it is not connected to an email service.
-- Cart orders are sent to WhatsApp; no online payment gateway is configured.
-- Fonts are loaded from Google Fonts and need an internet connection.
+Catatan: paket ini merupakan template pembaruan mandiri. Ini belum otomatis diunggah ke GitHub atau website live.
